@@ -260,7 +260,7 @@ class TdRepository(private val context: Context) {
             limit = 50,
             onlyLocal = false,
         ).valueOrNull() ?: return
-        val fresh = result.messages.map { toMsg(it) }
+                val fresh = result.messages.filterNotNull().map { toMsg(it) }
         synchronized(history) {
             val list = history.getOrPut(chatId) { mutableListOf() }
             val known = list.map { it.id }.toHashSet()
